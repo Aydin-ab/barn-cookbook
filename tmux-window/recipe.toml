@@ -1,0 +1,5 @@
+description = "Open each session in a new tmux window"
+
+[steps]
+queue = { shell = '"$BARN_RECIPE/check.sh"' }
+open = { shell = '"$BARN_RECIPE/open.sh"' }

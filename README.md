@@ -1,0 +1,162 @@
+# Barn cookbook
+
+Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for coding agents. A [recipe](https://aydin-ab.github.io/barn/recipes/) changes one part of how Barn runs your tasks, such as the folder a session starts in. Use the ones you like, together or alone.
+
+| Recipe | What it does |
+|---|---|
+| [`worktree`](#worktree) | Starts each task with a repo in its own git worktree |
+| [`tmux-window`](#tmux-window) | Opens each session in a new tmux window |
+| [`auto-switch`](#auto-switch) | Moves tasks to another account at a usage limit |
+| [`finish-summary`](#finish-summary) | Has an agent write a short summary when a task finishes |
+
+## Install
+
+Clone it as the cookbook `community`:
+
+```sh
+git clone https://github.com/Aydin-ab/barn-cookbook ~/.config/barn/cookbooks/community
+```
+
+Update it with `git pull`:
+
+```sh
+git -C ~/.config/barn/cookbooks/community pull
+```
+
+## Use a recipe
+
+Recipes run commands as you. Before you use one, see what it runs:
+
+```sh
+barn recipe show community/worktree
+```
+
+Try it on one task:
+
+```sh
+barn start fix-login --recipe community/worktree
+```
+
+To use recipes for every task, list them in `~/.config/barn/config.toml`, all in one `recipes` line near the top, before any `[table]`:
+
+```toml
+recipes = ["community/worktree", "community/tmux-window"]
+```
+
+Then run `barn doctor`, which checks your config and says when an input is missing. `--no-recipe community/worktree` leaves a recipe out for one task.
+
+Each recipe checks what it needs when you start a task. If something is missing, Barn refuses the start and says why, before it changes anything.
+
+## Recipes
+
+### `worktree`
+
+Starts each task in its own git worktree, so tasks on the same repo don't get in each other's way. It applies to tasks whose `TASK.md` has a `repo:`, the path of a repo on your machine:
+
+```yaml
+---
+type: coding
+repo: ~/src/my-app
+---
+```
+
+The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the commit the repo has checked out, or uses the branch if it exists. Starting the task again reuses its worktree. `barn start --folder` skips the worktree for that start.
+
+The recipe never deletes a worktree you still have. When you're done with one, run `git worktree remove <folder>` in the repo.
+
+**Needs**
+
+- `git`
+- For Claude Code, trust in the worktrees folder, once per account. Run `claude` there with that account's config folder and accept its prompt:
+
+  ```sh
+  mkdir -p ~/worktrees && cd ~/worktrees
+  CLAUDE_CONFIG_DIR=~/.claude claude
+  ```
+
+- An agent that may read and write the task's folder, which is outside the worktree. If yours asks for permission, allow the folder in its settings.
+
+**Inputs**
+
+| Input | Default | What it is |
+|---|---|---|
+| `dir` | `~/worktrees` | The folder the worktrees go in: a full path, or one starting with `~/` |
+
+```toml
+recipes = ["community/worktree"]
+
+# Only to change the default:
+[recipe."community/worktree"]
+dir = "~/src/worktrees"
+```
+
+### `tmux-window`
+
+Opens each session in a new tmux window named after the task, instead of in your current terminal. From inside tmux, the window opens in your tmux session. From outside, it opens in the one you used last. If tmux isn't running, it starts a tmux session named `barn` in the background, and `tmux attach` shows it.
+
+**Needs** `tmux`.
+
+**Inputs** None.
+
+```toml
+recipes = ["community/tmux-window"]
+```
+
+### `auto-switch`
+
+When an account reaches its usage limit, moves all its tasks in progress to the account you name. Each task goes on in a new session, in the same folder.
+
+List it in `recipes`: a limit is on an account, not on one task, so picking it with `--recipe` or dropping it with `--no-recipe` has no effect on the switch.
+
+**Needs**
+
+- `barn watch` running, for example in a spare terminal. It's what notices the limit. The recipe can't check this for you.
+- A Claude Code or Codex account to watch. Barn can't read Grok Build's usage.
+- The account you move to: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust the folders your tasks run in (see [Folder trust](https://aydin-ab.github.io/barn/install/#folder-trust-for-claude-code)).
+
+**Inputs**
+
+| Input | Default | What it is |
+|---|---|---|
+| `to` | None: you must set it | The account to move tasks to, as `harness:account` |
+
+```toml
+recipes = ["community/auto-switch"]
+
+[recipe."community/auto-switch"]
+to = "claude-code:personal"
+```
+
+### `finish-summary`
+
+When a task finishes, starts an agent in the background that reads the task's folder and writes a summary of at most 15 lines to `SUMMARY.md` there. The instructions are in [`finish-summary/prompt.md`](finish-summary/prompt.md). Each summary is a new session, so it uses some of that account's quota.
+
+**Needs**
+
+- The account it runs on: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust your tasks folder (see [Folder trust](https://aydin-ab.github.io/barn/install/#folder-trust-for-claude-code)).
+- An agent that may read this cookbook's folder and write in the task's folder without asking, since nobody is there to answer. Allow both in the harness's settings for that account.
+
+**Inputs**
+
+| Input | Default | What it is |
+|---|---|---|
+| `account` | None: you must set it | The account the summary runs on, as `harness:account` |
+
+```toml
+recipes = ["community/finish-summary"]
+
+[recipe."community/finish-summary"]
+account = "claude-code:personal"
+```
+
+## Contributing
+
+New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://aydin-ab.github.io/barn/cookbooks/#writing-a-cookbook) covers the details.
+
+- Give each recipe one folder at the top level, with its `recipe.toml` and scripts.
+- Add its entry to this README: what it does, what it needs, its inputs and the config lines to use it.
+- Give an input a default only when it's right for everyone. Leave accounts and personal paths without one, and set each required input in the scratch config in `scripts/check.sh`.
+- List every dependency in the README, and check it in the `queue` step, with a clear message on stderr when it's missing.
+- Keep prompts in files, not in `recipe.toml`.
+- Refer to your scripts as `"$BARN_RECIPE/setup.sh"`, never by a full path, and make them executable.
+- Run `make check` before you open a pull request. It needs Barn on your `PATH`, or `BARN=/path/to/barn make check`. It checks every recipe in a scratch folder, and never touches your own Barn setup or runs a harness.

@@ -1,0 +1,8 @@
+description = "Move tasks to another account at a usage limit"
+
+[inputs]
+to = { description = "the account to move tasks to at a limit, as harness:account" }
+
+[steps]
+queue = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_TO"' }
+on_limit = { switch_to = "$BARN_INPUT_TO" }

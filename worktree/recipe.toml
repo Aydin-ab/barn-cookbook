@@ -1,0 +1,9 @@
+description = "Start each task with a repo in its own git worktree of it"
+when = { repo = "*" }
+
+[inputs]
+dir = { description = "the folder the worktrees go in", default = "~/worktrees" }
+
+[steps]
+queue = { shell = '"$BARN_RECIPE/check.sh"' }
+setup = { shell = '"$BARN_RECIPE/setup.sh"' }
