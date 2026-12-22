@@ -1,0 +1,12 @@
+description = "Write a short summary into the task's folder when it finishes"
+
+[inputs]
+account = { description = "the account the summary's prompt runs on, as harness:account" }
+
+[steps]
+queue = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_ACCOUNT"' }
+
+# A prompt handler takes its prompt as text only, so this one points the agent at the file.
+[events."task.finished"]
+prompt = "Read $BARN_RECIPE/prompt.md and do what it says, for the finished task $BARN_TASK in the folder $BARN_TASK_PATH."
+account = "$BARN_INPUT_ACCOUNT"
