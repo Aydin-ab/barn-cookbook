@@ -4,6 +4,7 @@ Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for
 
 | Recipe | What it does |
 |---|---|
+| [`write-task`](#write-task) | Has an agent write each new task's `TASK.md` from what you type |
 | [`worktree`](#worktree) | Starts each task with a repo in its own git worktree |
 | [`tmux-window`](#tmux-window) | Opens each session in a new tmux window |
 | [`auto-switch`](#auto-switch) | Moves tasks to another account at a usage limit |
@@ -48,6 +49,38 @@ Then run `barn doctor`, which checks your config and says when an input is missi
 Each recipe checks what it needs when you start a task. If something is missing, Barn refuses the start and says why, before it changes anything.
 
 ## Recipes
+
+### `write-task`
+
+When you create a task with `barn new`, starts an agent in the background that writes its `TASK.md` from what you typed: a header with its type, priority and dates, then what to do and a checklist of what makes it done. The instructions are in [`write-task/prompt.md`](write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
+
+`barn new` returns before the agent is done, so `--start` can't start the task yet. Once `TASK.md` is written, check it, then start the task:
+
+```sh
+barn new fix-login "fix the login redirect loop, high priority"
+barn validate fix-login
+barn start fix-login
+```
+
+Say the type, priority or due date in your text, as above. `barn new`'s `--type`, `--priority` and `--due` don't reach the agent.
+
+**Needs**
+
+- The account it runs on: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust your tasks folder (see [Folder trust](https://aydin-ab.github.io/barn/install/#trust-your-tasks-folder-in-claude-code)).
+- An agent that may read this cookbook's folder and write in the task's folder without asking, since nobody is there to answer. Allow both in the harness's settings for that account.
+
+**Inputs**
+
+| Input | Default | What it is |
+|---|---|---|
+| `account` | None: you must set it | The account the agent runs on, as `harness:account` |
+
+```toml
+recipes = ["community/write-task"]
+
+[recipe."community/write-task"]
+account = "claude-code:work"
+```
 
 ### `worktree`
 
@@ -112,7 +145,7 @@ List it in `recipes`: a limit is on an account, not on one task, so picking it w
 
 - `barn watch` running, for example in a spare terminal. It's what notices the limit. The recipe can't check this for you.
 - A Claude Code or Codex account to watch. Barn can't read Grok Build's usage.
-- The account you move to: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust the folders your tasks run in (see [Folder trust](https://aydin-ab.github.io/barn/install/#folder-trust-for-claude-code)).
+- The account you move to: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust the folders your tasks run in (see [Folder trust](https://aydin-ab.github.io/barn/install/#trust-your-tasks-folder-in-claude-code)).
 
 **Inputs**
 
@@ -133,7 +166,7 @@ When a task finishes, starts an agent in the background that reads the task's fo
 
 **Needs**
 
-- The account it runs on: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust your tasks folder (see [Folder trust](https://aydin-ab.github.io/barn/install/#folder-trust-for-claude-code)).
+- The account it runs on: listed under `[accounts]` in your config, with its harness installed and signed in. A Claude Code account must also trust your tasks folder (see [Folder trust](https://aydin-ab.github.io/barn/install/#trust-your-tasks-folder-in-claude-code)).
 - An agent that may read this cookbook's folder and write in the task's folder without asking, since nobody is there to answer. Allow both in the harness's settings for that account.
 
 **Inputs**
@@ -151,7 +184,7 @@ account = "claude-code:personal"
 
 ## Contributing
 
-New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://aydin-ab.github.io/barn/cookbooks/#writing-a-cookbook) covers the details.
+New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://aydin-ab.github.io/barn/cookbooks/#write-a-cookbook) covers the details.
 
 - Give each recipe one folder at the top level, with its `recipe.toml` and scripts.
 - Add its entry to this README: what it does, what it needs, its inputs and the config lines to use it.

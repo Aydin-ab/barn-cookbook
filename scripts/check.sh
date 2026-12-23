@@ -58,6 +58,9 @@ to = "fake:two"
 
 [recipe."community/finish-summary"]
 account = "fake:one"
+
+[recipe."community/write-task"]
+account = "fake:one"
 EOF
 } >"$config/config.toml"
 chmod 600 "$config/config.toml"
