@@ -30,8 +30,8 @@ ln -s "$barn" "$scratch/bin/barn"
 ln -s "$repo" "$config/cookbooks/community"
 
 recipes=""
-for file in "$repo"/*/recipe.toml; do
-	[ -e "$file" ] || fail "no recipes in $repo"
+for file in "$repo"/recipes/*/recipe.toml; do
+	[ -e "$file" ] || fail "no recipes in $repo/recipes"
 	recipes="$recipes $(basename "$(dirname "$file")")"
 done
 
