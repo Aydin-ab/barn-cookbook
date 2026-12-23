@@ -52,17 +52,17 @@ Each recipe checks what it needs when you start a task. If something is missing,
 
 ### `write-task`
 
-When you create a task with `barn new`, starts an agent in the background that writes its `TASK.md` from what you typed: a header with its type, priority and dates, then what to do and a checklist of what makes it done. The instructions are in [`write-task/prompt.md`](write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
+When you create a task with `barn new`, starts an agent in the background that writes its `TASK.md` from what you typed: a header with its type, priority and dates, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
 
 `barn new` returns before the agent is done, so `--start` can't start the task yet. Once `TASK.md` is written, check it, then start the task:
 
 ```sh
-barn new fix-login "fix the login redirect loop, high priority"
+barn new fix-login "fix the login redirect loop" --priority high
 barn validate fix-login
 barn start fix-login
 ```
 
-Say the type, priority or due date in your text, as above. `barn new`'s `--type`, `--priority` and `--due` don't reach the agent.
+The agent uses `barn new`'s `--type`, `--priority` and `--due` when you give them, else what your text says.
 
 **Needs**
 
@@ -162,7 +162,7 @@ to = "claude-code:personal"
 
 ### `finish-summary`
 
-When a task finishes, starts an agent in the background that reads the task's folder and writes a summary of at most 15 lines to `SUMMARY.md` there. The instructions are in [`finish-summary/prompt.md`](finish-summary/prompt.md). Each summary is a new session, so it uses some of that account's quota.
+When a task finishes, starts an agent in the background that reads the task's folder and writes a summary of at most 15 lines to `SUMMARY.md` there. The instructions are in [`recipes/finish-summary/prompt.md`](recipes/finish-summary/prompt.md). Each summary is a new session, so it uses some of that account's quota.
 
 **Needs**
 
@@ -186,7 +186,7 @@ account = "claude-code:personal"
 
 New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://aydin-ab.github.io/barn/cookbooks/#write-a-cookbook) covers the details.
 
-- Give each recipe one folder at the top level, with its `recipe.toml` and scripts.
+- Give each recipe one folder in `recipes/`, with its `recipe.toml` and scripts.
 - Add its entry to this README: what it does, what it needs, its inputs and the config lines to use it.
 - Give an input a default only when it's right for everyone. Leave accounts and personal paths without one, and set each required input in the scratch config in `scripts/check.sh`.
 - List every dependency in the README, and check it in the `queue` step, with a clear message on stderr when it's missing.
