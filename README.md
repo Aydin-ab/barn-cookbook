@@ -13,16 +13,16 @@ Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for
 
 ## Install
 
-Clone it as the cookbook `community`:
+Add it as the cookbook `community`:
 
 ```sh
-git clone https://github.com/Aydin-ab/barn-cookbook ~/.config/barn/cookbooks/community
+barn cookbook add https://github.com/Aydin-ab/barn-cookbook community
 ```
 
-Update it with `git pull`:
+Update it with:
 
 ```sh
-git -C ~/.config/barn/cookbooks/community pull
+barn cookbook update community
 ```
 
 ## Use a recipe
