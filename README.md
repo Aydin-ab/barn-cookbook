@@ -9,6 +9,7 @@ Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for
 | [`tmux-window`](#tmux-window) | Opens each session in a new tmux window |
 | [`auto-switch`](#auto-switch) | Moves tasks to another account at a usage limit |
 | [`finish-summary`](#finish-summary) | Has an agent write a short summary when a task finishes |
+| [`quick`](#quick) | Uses Barn's own intake, prompt and open for one task, for a small fix |
 
 ## Install
 
@@ -181,6 +182,26 @@ recipes = ["community/finish-summary"]
 [recipe."community/finish-summary"]
 account = "claude-code:personal"
 ```
+
+### `quick`
+
+A fast track for a fix too small for your usual setup. For the task you pick it for, it puts three steps back to Barn's own:
+
+- `intake`: Barn writes `TASK.md` from what you typed, so `--start` can start the task at once, even with `write-task` listed.
+- `prompt`: the session gets Barn's default prompt.
+- `open`: the session opens in your terminal, even with `tmux-window` listed.
+
+Every other step still runs, such as `worktree`'s setup and each recipe's `launch` check.
+
+Pick it for one task, and leave it out of `recipes`, where it would apply to every task:
+
+```sh
+barn new "fix the typo in README" --recipe community/quick --start
+```
+
+**Needs** Nothing.
+
+**Inputs** None.
 
 ## Contributing
 

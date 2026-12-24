@@ -1,0 +1,6 @@
+description = "Fast track: Barn's built-in intake, prompt and open"
+
+[steps]
+intake = false
+prompt = false
+open = false
