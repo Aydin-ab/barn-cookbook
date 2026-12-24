@@ -1,5 +1,5 @@
 #!/bin/sh
-# The queue step: refuses the start when git, the task's repo or a usable worktrees folder is missing.
+# The launch step: refuses the launch when git, the task's repo or a usable worktrees folder is missing.
 # Barn shows the last line of stderr, so each message is one line.
 set -eu
 

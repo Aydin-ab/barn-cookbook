@@ -189,7 +189,7 @@ New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://
 - Give each recipe one folder in `recipes/`, with its `recipe.toml` and scripts.
 - Add its entry to this README: what it does, what it needs, its inputs and the config lines to use it.
 - Give an input a default only when it's right for everyone. Leave accounts and personal paths without one, and set each required input in the scratch config in `scripts/check.sh`.
-- List every dependency in the README, and check it in the `queue` step, with a clear message on stderr when it's missing.
+- List every dependency in the README, and check it in the `launch` step, with a clear message on stderr when it's missing. Barn runs that step before every launch.
 - Keep prompts in files, not in `recipe.toml`.
 - Refer to your scripts as `"$BARN_RECIPE/setup.sh"`, never by a full path, and make them executable.
 - Run `make check` before you open a pull request. It needs Barn on your `PATH`, or `BARN=/path/to/barn make check`. It checks every recipe in a scratch folder, and never touches your own Barn setup or runs a harness.
