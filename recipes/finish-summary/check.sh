@@ -1,5 +1,5 @@
 #!/bin/sh
-# The queue step: refuses the start when the harness of the account in $1 isn't installed.
+# The launch step: refuses the launch when the harness of the account in $1 isn't installed.
 case $1 in
 claude-code:*) command=claude ;;
 codex:*) command=codex ;;
