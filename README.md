@@ -46,7 +46,7 @@ recipes = ["community/worktree", "community/tmux-window"]
 
 Then run `barn doctor`, which checks your config and says when an input is missing. `--no-recipe community/worktree` leaves a recipe out for one task.
 
-Each recipe checks what it needs when you start a task. If something is missing, Barn refuses the start and says why, before it changes anything.
+Each recipe checks what it needs before Barn launches a session for a task. If something is missing, Barn refuses the launch and says why, before it changes anything.
 
 ## Recipes
 
@@ -95,7 +95,7 @@ repo: ~/src/my-app
 
 The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the commit the repo has checked out, or uses the branch if it exists. Starting the task again reuses its worktree. `barn start --folder` skips the worktree for that start.
 
-The recipe never deletes a worktree you still have. When you're done with one, run `git worktree remove <folder>` in the repo.
+When you delete the task with `barn rm`, the recipe removes its worktree. Git refuses one with uncommitted changes, and the branch stays, so no work is lost.
 
 **Needs**
 
