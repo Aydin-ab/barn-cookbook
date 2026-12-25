@@ -4,7 +4,7 @@
 set -eu
 
 fail() {
-	echo "community/worktree: $1" >&2
+	echo "barn-cookbook/worktree: $1" >&2
 	exit 1
 }
 

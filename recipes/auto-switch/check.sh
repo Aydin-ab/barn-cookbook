@@ -8,6 +8,6 @@ grok:*) command=grok ;;
 esac
 
 if ! command -v "$command" >/dev/null 2>&1; then
-	echo "community/$(basename "$BARN_RECIPE"): $command isn't installed, and the account $1 needs it" >&2
+	echo "barn-cookbook/$(basename "$BARN_RECIPE"): $command isn't installed, and the account $1 needs it" >&2
 	exit 1
 fi
