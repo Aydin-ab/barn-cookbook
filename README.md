@@ -1,4 +1,4 @@
-# Barn cookbook
+# barn-cookbook
 
 Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for coding agents. A [recipe](https://aydin-ab.github.io/barn/recipes/) changes one part of how Barn runs your tasks, such as the folder a session starts in. Use the ones you like, together or alone.
 
@@ -13,16 +13,14 @@ Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for
 
 ## Install
 
-Add it as the cookbook `community`:
-
 ```sh
-barn cookbook add https://github.com/Aydin-ab/barn-cookbook community
+barn cookbook add https://github.com/Aydin-ab/barn-cookbook
 ```
 
-Update it with:
+Its recipes are named `barn-cookbook/<recipe>`. Update it with:
 
 ```sh
-barn cookbook update community
+barn cookbook update barn-cookbook
 ```
 
 ## Use a recipe
@@ -30,22 +28,22 @@ barn cookbook update community
 Recipes run commands as you. Before you use one, see what it runs:
 
 ```sh
-barn recipe show community/worktree
+barn recipe show barn-cookbook/worktree
 ```
 
 Try it on one task:
 
 ```sh
-barn start fix-login --recipe community/worktree
+barn start fix-login --recipe barn-cookbook/worktree
 ```
 
 To use recipes for every task, list them in `~/.config/barn/config.toml`, all in one `recipes` line near the top, before any `[table]`:
 
 ```toml
-recipes = ["community/worktree", "community/tmux-window"]
+recipes = ["barn-cookbook/worktree", "barn-cookbook/tmux-window"]
 ```
 
-Then run `barn doctor`, which checks your config and says when an input is missing. `--no-recipe community/worktree` leaves a recipe out for one task.
+Then run `barn doctor`, which checks your config and says when an input is missing. `--no-recipe barn-cookbook/worktree` leaves a recipe out for one task.
 
 Each recipe checks what it needs before Barn launches a session for a task. If something is missing, Barn refuses the launch and says why, before it changes anything.
 
@@ -77,9 +75,9 @@ The agent uses `barn new`'s `--type`, `--priority` and `--due` when you give the
 | `account` | None: you must set it | The account the agent runs on, as `harness:account` |
 
 ```toml
-recipes = ["community/write-task"]
+recipes = ["barn-cookbook/write-task"]
 
-[recipe."community/write-task"]
+[recipe."barn-cookbook/write-task"]
 account = "claude-code:work"
 ```
 
@@ -117,10 +115,10 @@ When you delete the task with `barn rm`, the recipe removes its worktree. Git re
 | `dir` | `~/worktrees` | The folder the worktrees go in: a full path, or one starting with `~/` |
 
 ```toml
-recipes = ["community/worktree"]
+recipes = ["barn-cookbook/worktree"]
 
 # Only to change the default:
-[recipe."community/worktree"]
+[recipe."barn-cookbook/worktree"]
 dir = "~/src/worktrees"
 ```
 
@@ -133,7 +131,7 @@ Opens each session in a new tmux window named after the task, instead of in your
 **Inputs** None.
 
 ```toml
-recipes = ["community/tmux-window"]
+recipes = ["barn-cookbook/tmux-window"]
 ```
 
 ### `auto-switch`
@@ -155,9 +153,9 @@ List it in `recipes`: a limit is on an account, not on one task, so picking it w
 | `to` | None: you must set it | The account to move tasks to, as `harness:account` |
 
 ```toml
-recipes = ["community/auto-switch"]
+recipes = ["barn-cookbook/auto-switch"]
 
-[recipe."community/auto-switch"]
+[recipe."barn-cookbook/auto-switch"]
 to = "claude-code:personal"
 ```
 
@@ -177,9 +175,9 @@ When a task finishes, starts an agent in the background that reads the task's fo
 | `account` | None: you must set it | The account the summary runs on, as `harness:account` |
 
 ```toml
-recipes = ["community/finish-summary"]
+recipes = ["barn-cookbook/finish-summary"]
 
-[recipe."community/finish-summary"]
+[recipe."barn-cookbook/finish-summary"]
 account = "claude-code:personal"
 ```
 
@@ -196,7 +194,7 @@ Every other step still runs, such as `worktree`'s setup and each recipe's `launc
 Pick it for one task, and leave it out of `recipes`, where it would apply to every task:
 
 ```sh
-barn new "fix the typo in README" --recipe community/quick --start
+barn new "fix the typo in README" --recipe barn-cookbook/quick --start
 ```
 
 **Needs** Nothing.

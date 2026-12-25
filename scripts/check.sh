@@ -27,7 +27,7 @@ mkdir -p "$scratch/bin" "$config/cookbooks" "$home/state" "$home/fake" "$home/on
 	"$home/Tasks/todo" "$home/Tasks/in-progress" "$home/Tasks/done"
 chmod 700 "$home/state"
 ln -s "$barn" "$scratch/bin/barn"
-ln -s "$repo" "$config/cookbooks/community"
+ln -s "$repo" "$config/cookbooks/barn-cookbook"
 
 recipes=""
 for file in "$repo"/recipes/*/recipe.toml; do
@@ -38,7 +38,7 @@ done
 # Every recipe is listed, so doctor checks its inputs too. The accounts are on Barn's stand-in harness.
 {
 	printf 'recipes = ['
-	for recipe in $recipes; do printf '"community/%s", ' "$recipe"; done
+	for recipe in $recipes; do printf '"barn-cookbook/%s", ' "$recipe"; done
 	printf ']\n'
 	cat <<'EOF'
 tasks_dir = "~/Tasks"
@@ -53,13 +53,13 @@ two = "~/two"
 dir = "~/fake"
 
 # Every required input of every recipe.
-[recipe."community/auto-switch"]
+[recipe."barn-cookbook/auto-switch"]
 to = "fake:two"
 
-[recipe."community/finish-summary"]
+[recipe."barn-cookbook/finish-summary"]
 account = "fake:one"
 
-[recipe."community/write-task"]
+[recipe."barn-cookbook/write-task"]
 account = "fake:one"
 EOF
 } >"$config/config.toml"
@@ -82,10 +82,10 @@ else
 fi
 
 for recipe in $recipes; do
-	if run_barn recipe show "community/$recipe" >"$scratch/out" 2>&1; then
-		echo "ok    barn recipe show community/$recipe"
+	if run_barn recipe show "barn-cookbook/$recipe" >"$scratch/out" 2>&1; then
+		echo "ok    barn recipe show barn-cookbook/$recipe"
 	else
-		echo "FAIL  barn recipe show community/$recipe" >&2
+		echo "FAIL  barn recipe show barn-cookbook/$recipe" >&2
 		cat "$scratch/out" >&2
 		failed=1
 	fi
