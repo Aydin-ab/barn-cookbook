@@ -51,17 +51,15 @@ Each recipe checks what it needs before Barn launches a session for a task. If s
 
 ### `write-task`
 
-When you create a task with `barn new`, starts an agent in the background that writes its `TASK.md` from what you typed: a header with its type, priority and dates, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
+When you create a task with `barn new`, starts an agent in the background that writes its `TASK.md` from what you typed: a header with the day it was made, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
 
 `barn new` returns before the agent is done, so `--start` can't start the task yet. Once `TASK.md` is written, check it, then start the task:
 
 ```sh
-barn new fix-login "fix the login redirect loop" --priority high
+barn new fix-login "fix the login redirect loop"
 barn validate fix-login
 barn start fix-login
 ```
-
-The agent uses `barn new`'s `--type`, `--priority` and `--due` when you give them, else what your text says.
 
 **Needs**
 
