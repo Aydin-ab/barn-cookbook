@@ -58,7 +58,7 @@ When you create a task with `barn new`, starts an agent in the background that w
 
 ```sh
 barn new fix-login "fix the login redirect loop"
-barn validate fix-login
+barn doctor fix-login
 barn start fix-login
 ```
 
