@@ -3,7 +3,6 @@ description = "Have an agent write each new task's TASK.md from what you type"
 [inputs]
 account = { description = "the account the agent runs on, as harness:account" }
 
-# A prompt handler takes its prompt as text only, so this one points the agent at the file.
 [steps.intake]
-prompt = "Read $BARN_RECIPE/prompt.md and do what it says, for the new task $BARN_TASK in the folder $BARN_TASK_PATH.\n\nWhat the user typed: $BARN_TEXT"
+agent = { file = "prompt.md" }
 account = "$BARN_INPUT_ACCOUNT"

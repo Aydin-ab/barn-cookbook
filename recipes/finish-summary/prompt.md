@@ -1,6 +1,6 @@
 # Summarize a finished task
 
-You were given a task's name and its folder. The task is finished. Write a short summary of it to `SUMMARY.md` in that folder, for someone who will read it months from now.
+The task `$BARN_TASK` is finished. Write a short summary of it to `SUMMARY.md` in its folder, `$BARN_TASK_PATH`, for someone who will read it months from now.
 
 1. Read `TASK.md` in the folder, then the other files there that show what was done, such as notes and results.
 2. If `TASK.md` names a repo or a branch, you may read its recent commits to see what changed.

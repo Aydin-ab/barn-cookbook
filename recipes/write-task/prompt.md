@@ -1,6 +1,10 @@
 # Write a new task
 
-You were given a new task's name, its folder and what the user typed. Write the task to `TASK.md` in that folder, so that an agent can start on it later without asking questions.
+Write the new task `$BARN_TASK` to `TASK.md` in `$BARN_TASK_PATH`, so that an agent can start on it later without asking questions. The user typed:
+
+```text
+$BARN_TEXT
+```
 
 1. Work out what the user wants done and why, from the text and the name. If the text is empty, work from the name. Keep any link the text gives in the task, but don't open it or read other files: write the task from what you were given.
 2. Write `TASK.md`: a YAML header between two `---` lines, then the task in Markdown.
