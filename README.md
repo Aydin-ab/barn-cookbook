@@ -9,6 +9,7 @@ Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for
 | [`tmux-window`](#tmux-window) | Opens each session in a new tmux window |
 | [`auto-switch`](#auto-switch) | Moves tasks to another account at a usage limit |
 | [`finish-summary`](#finish-summary) | Has an agent write a short summary when a task finishes |
+| [`fork-summary`](#fork-summary) | Has a copy of a finished task's Claude Code session write its summary |
 | [`quick`](#quick) | Uses Barn's own intake, prompt and open for one task, for a small fix |
 
 ## Install
@@ -177,6 +178,21 @@ recipes = ["barn-cookbook/finish-summary"]
 
 [recipe."barn-cookbook/finish-summary"]
 account = "claude-code:personal"
+```
+
+### `fork-summary`
+
+When a Claude Code task finishes, forks its session in the background and has the copy write a summary of at most 15 lines to `SUMMARY.md` in the task's folder. Unlike [`finish-summary`](#finish-summary), the copy knows everything the session did, and the session itself stays as it is. The instructions are in [`recipes/fork-summary/prompt.md`](recipes/fork-summary/prompt.md). It leaves tasks on other harnesses alone.
+
+It's also an example of forking a session from a shell handler. [`fork.sh`](recipes/fork-summary/fork.sh) reads the session's conversation id and account folder from `barn show --json`, then runs `claude --bg --resume <id> --fork-session` in the session's folder.
+
+**Needs**
+
+- `barn`, `claude` and [`jq`](https://jqlang.org) on your `PATH`.
+- A copy that may write in the task's folder without asking, since nobody is there to answer. It runs in the permission mode the session started in, so allow the write in the harness's settings for that account, or start tasks in a mode that allows it.
+
+```toml
+recipes = ["barn-cookbook/fork-summary"]
 ```
 
 ### `quick`
