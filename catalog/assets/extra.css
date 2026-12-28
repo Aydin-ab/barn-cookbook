@@ -1,0 +1,4 @@
+/* Inline code never wraps, so a name such as barn-cookbook/worktree never splits at its hyphens. */
+.md-typeset :not(pre) > code {
+  white-space: nowrap;
+}
