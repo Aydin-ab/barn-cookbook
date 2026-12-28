@@ -93,7 +93,7 @@ repo: ~/src/my-app
 
 The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the commit the repo has checked out, or uses the branch if it exists. Starting the task again reuses its worktree. `barn start --folder` skips the worktree for that start.
 
-Deleting the task with `barn rm` removes its worktree too. Git refuses one with uncommitted changes, and the branch stays, so no work is lost.
+`barn remove` deletes the task's worktree too. Git refuses one with uncommitted changes, and the branch stays, so no work is lost.
 
 **Needs**
 
