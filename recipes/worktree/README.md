@@ -1,6 +1,6 @@
 # worktree
 
-Each task with a repo starts in its own git worktree, so tasks on the same repo don't get in each other's way. A task names its repo in its `TASK.md`, as the path of a repo on your machine:
+Each task with a repo gets its own git worktree, so tasks on the same repo don't collide. Give a task a repo by adding the repo's path to its `TASK.md`:
 
 ```yaml
 ---
@@ -8,9 +8,9 @@ repo: ~/src/my-app
 ---
 ```
 
-The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the repo's checked-out commit, or uses the branch if it exists. Starting the task again reuses its worktree, and `barn start --work-dir` skips it for that start.
+The worktree goes in `~/worktrees/<task>`, on a branch named after the task. Git creates the branch from the repo's checked-out commit, or uses the branch if it already exists. Starting the task again reuses its worktree.
 
-`barn remove` deletes the task's worktree too. Git won't delete one with uncommitted changes, and the branch stays, so no work is lost.
+`barn remove` deletes the task's worktree too. Git refuses to delete one with uncommitted changes, and the branch stays, so no work is lost.
 
 ## Requirements
 
@@ -22,9 +22,11 @@ The worktree is `<dir>/<task>`, on a branch named after the task. Git creates th
   CLAUDE_CONFIG_DIR=~/.claude claude
   ```
 
-- Permission for the agent to read and write the task's folder, which is outside the worktree. Allow the folder in its settings if yours asks for permission.
+- Permission for the agent to read and write the task's folder, which sits outside the worktree. Allow that folder in the harness's settings if it asks.
 
 ## Usage
+
+Turn it on for every task with a repo:
 
 ```toml
 recipes = ["barn-cookbook/worktree"]
