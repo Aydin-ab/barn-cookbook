@@ -1,4 +1,4 @@
-description = "Summarize each task when it finishes"
+description = "Has an agent summarize each task when it finishes"
 
 [inputs]
 account = { description = "the account the summary runs on, as harness:account" }

@@ -1,4 +1,4 @@
-description = "Give each task with a repo its own git worktree"
+description = "Gives each task its own git worktree, so tasks don't collide"
 match = { repo = "*" }
 
 [inputs]

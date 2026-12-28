@@ -1,4 +1,4 @@
-description = "Open each session in a new tmux window"
+description = "Opens each session in a new tmux window, named after its task"
 
 [steps]
 check_launch = { shell = '"$BARN_RECIPE/check.sh"' }
