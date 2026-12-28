@@ -1,7 +1,7 @@
 description = "Write a short summary into the task's folder when it finishes"
 
 [inputs]
-account = { description = "the account the summary's prompt runs on, as harness:account" }
+account = { description = "the account the summary runs on, as harness:account" }
 
 [steps]
 check_launch = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_ACCOUNT"' }

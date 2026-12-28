@@ -3,9 +3,8 @@
 #
 #   [BARN=/path/to/barn] scripts/check.sh
 #
-# It never reads or writes your own Barn config, tasks or state, and no harness can run: Barn gets an empty
-# environment, and a PATH with only Barn itself and /usr/bin:/bin. So the accounts' own checks fail, and only the
-# rest of barn doctor counts.
+# It never touches your own Barn config, tasks or state, and no harness can run: Barn gets an empty environment
+# and a PATH of only itself and /usr/bin:/bin. Account checks fail, so only the rest of barn doctor counts.
 set -eu
 
 fail() {
@@ -21,7 +20,7 @@ scratch=$(mktemp -d "${TMPDIR:-/tmp}/barn-cookbook.XXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 trap 'exit 1' HUP INT TERM
 
-# Barn goes in a folder of its own, since the one it's installed in may hold a harness too.
+# Barn gets its own folder: the one it's installed in may hold a harness too.
 home=$scratch/home
 config=$home/.config/barn
 mkdir -p "$scratch/bin" "$config/cookbooks" "$home/state" "$home/one" "$home/two" "$home/Tasks"
