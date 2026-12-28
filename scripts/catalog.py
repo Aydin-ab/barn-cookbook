@@ -4,9 +4,8 @@
     scripts/catalog.py          checks every recipe
     scripts/catalog.py <dir>    checks, then writes the pages and the site config to <dir>
 
-The home page is catalog/home.md, with a card for each recipe in place of its <!-- recipes --> line. The
-cards are grouped by the part of Barn each recipe changes, in the order a task goes through Barn. A recipe's
-page is its README, with an inputs table and its recipe.toml added.
+The home page is catalog/home.md, with a card for each recipe in place of its <!-- recipes --> line. A
+recipe's page is its README, with an inputs table and its recipe.toml added.
 """
 
 import html
@@ -20,7 +19,6 @@ COOKBOOK = "barn-cookbook"
 REPO = "https://github.com/Aydin-ab/barn-cookbook"
 BARN_DOCS = "https://aydin-ab.github.io/barn/"
 NAME = re.compile(r"[a-z0-9][a-z0-9-]*")  # Barn's rule for recipe names
-DESCRIPTION_MAX = 50
 HEADING = re.compile(r"(#{1,6}) +(.+?)")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 SCHEME = re.compile(r"[a-zA-Z][a-zA-Z0-9+.-]*:")
@@ -28,34 +26,6 @@ SIBLING = re.compile(r"\.\./([a-z0-9][a-z0-9-]*)/?(?:README\.md)?(#[^)]*)?")
 SECTIONS = ("Requirements", "Usage")
 ADDED = ("Inputs", "Source")
 MARKER = "<!-- recipes -->"
-
-# Barn's steps in the order they run, each with the group of a recipe whose first change is that step.
-STEP_GROUPS = [
-    ("write_task", "Writing tasks"),
-    ("choose_account", "Choosing an account"),
-    ("setup_folder", "Work folders"),
-    ("start_message", "Session messages"),
-    ("open_session", "Opening sessions"),
-    ("continue_message", "Session messages"),
-    ("on_limit", "Usage limits"),
-    ("check_finish", "Finished tasks"),
-]
-EVENT_GROUPS = {
-    "task.created": "Writing tasks",
-    "task.started": "Running sessions",
-    "task.switched": "Running sessions",
-    "task.restarted": "Running sessions",
-    "task.reopened": "Running sessions",
-    "task.restored": "Running sessions",
-    "task.stopped": "Running sessions",
-    "harness.limit": "Usage limits",
-    "harness.reset": "Usage limits",
-    "task.finished": "Finished tasks",
-    "task.removed": "Removed tasks",
-}
-GROUPS = ["Writing tasks", "Choosing an account", "Launch checks", "Work folders", "Session messages",
-          "Opening sessions", "Running sessions", "Usage limits", "Finished tasks", "Removed tasks",
-          "Barn's defaults", "Other"]
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -83,19 +53,6 @@ def section(lines, heads, title):
     return "\n".join(lines[start + 1 : end])
 
 
-def group(recipe):
-    """The part of Barn a recipe changes: its first step in the order Barn runs them, else its first event."""
-    steps = recipe.get("steps", {})
-    for step, name in STEP_GROUPS:
-        if steps.get(step) not in (None, False):
-            return name
-    for kind in recipe.get("events", {}):
-        return EVENT_GROUPS.get(kind, "Other")
-    if steps.get("check_launch") not in (None, False):
-        return "Launch checks"
-    return "Barn's defaults" if steps else "Other"
-
-
 def local(link):
     return not (SCHEME.match(link) or link.startswith(("#", "/")))
 
@@ -110,11 +67,8 @@ def problems(folder, names):
         return found + ["no recipe.toml"]
     except tomllib.TOMLDecodeError as e:
         return found + [f"recipe.toml is bad TOML: {e}"]
-    description = recipe.get("description", "")
-    if not description:
+    if not recipe.get("description"):
         found.append("recipe.toml has no description, which its card shows")
-    elif len(description) > DESCRIPTION_MAX:
-        found.append(f"recipe.toml's description is {len(description)} characters: shorten it to {DESCRIPTION_MAX}, since its card shows it")
     try:
         lines = (folder / "README.md").read_text().splitlines()
     except FileNotFoundError:
@@ -184,16 +138,16 @@ def page(folder, names):
 
 
 def card(name, recipe):
+    description = html.escape(recipe["description"])
     return (
-        f'<a class="recipe-card" href="recipes/{name}/"><span class="group">{html.escape(group(recipe))}</span>'
-        f'<span class="name">{name}</span><span class="text">{html.escape(recipe["description"])}</span></a>'
+        f'<a class="recipe-card" href="recipes/{name}/" title="{description}">'
+        f'<span class="name">{name}</span><span class="text">{description}</span></a>'
     )
 
 
 def build(out, folders):
     names = {f.name for f in folders}
     recipes = {f.name: tomllib.loads((f / "recipe.toml").read_text()) for f in folders}
-    order = sorted(names, key=lambda n: (GROUPS.index(group(recipes[n])), n))
     pages = out / "pages"
     shutil.rmtree(pages, ignore_errors=True)
     shutil.copytree(ROOT / "catalog" / "assets", pages / "assets")
@@ -203,14 +157,10 @@ def build(out, folders):
     home = (ROOT / "catalog" / "home.md").read_text()
     if MARKER not in home:
         sys.exit(f"catalog/home.md has no {MARKER} line for the recipe cards")
-    cards = "\n".join(card(n, recipes[n]) for n in order)
+    cards = "\n".join(card(f.name, recipes[f.name]) for f in folders)
     (pages / "index.md").write_text(home.replace(MARKER, f'<div class="recipe-cards">\n{cards}\n</div>'))
-    nav = ["", "docs_dir: pages", "nav:", f"  - Docs: {BARN_DOCS}", "  - Cookbook:", "      - index.md"]
-    for name in GROUPS:
-        members = [n for n in order if group(recipes[n]) == name]
-        if members:
-            nav.append(f"      - {name}:")
-            nav += [f"          - {n}: recipes/{n}.md" for n in members]
+    nav = ["", "docs_dir: pages", "nav:", f"  - Docs: {BARN_DOCS}", "  - Cookbook:", "      - index.md", "      - Recipes:"]
+    nav += [f"          - {f.name}: recipes/{f.name}.md" for f in folders]
     config = (ROOT / "catalog" / "mkdocs.yml").read_text().rstrip()
     (out / "mkdocs.yml").write_text(config + "\n" + "\n".join(nav) + "\n")
 

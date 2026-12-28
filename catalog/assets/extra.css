@@ -33,21 +33,19 @@
   box-shadow: var(--md-shadow-z2);
 }
 
-.recipe-card .group {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--md-typeset-a-color);
-}
-
 .recipe-card .name {
   font-family: var(--md-code-font-family);
   font-size: 0.86rem;
   font-weight: 700;
 }
 
+/* A long description ends in "…" after two lines. The card's title shows all of it. */
 .recipe-card .text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   font-size: 0.7rem;
   line-height: 1.55;
   color: var(--md-default-fg-color--light);
