@@ -26,7 +26,7 @@ barn cookbook update barn-cookbook
 
 ## Use a recipe
 
-Recipes run commands as you. Before you use one, see what it runs:
+Recipes run commands as you. See what one runs before you use it:
 
 ```sh
 barn recipe show barn-cookbook/worktree
@@ -38,7 +38,7 @@ Try it on one task:
 barn start fix-login --recipe barn-cookbook/worktree
 ```
 
-To use recipes for every task, list them in `~/.config/barn/config.toml`, all in one `recipes` line near the top, before any `[table]`:
+List the recipes for every task in one `recipes` line near the top of `~/.config/barn/config.toml`, before any `[table]`:
 
 ```toml
 recipes = ["barn-cookbook/worktree", "barn-cookbook/tmux-window"]
@@ -46,15 +46,15 @@ recipes = ["barn-cookbook/worktree", "barn-cookbook/tmux-window"]
 
 Then run `barn doctor`, which checks your config and says when an input is missing. `--no-recipe barn-cookbook/worktree` leaves a recipe out for one task.
 
-Each recipe checks what it needs before Barn launches a session for a task. If something is missing, Barn refuses the launch and says why, before it changes anything.
+Each recipe checks what it needs before Barn launches a session for a task. Barn refuses the launch when something is missing and says why before it changes anything.
 
 ## Recipes
 
 ### `write-task`
 
-When you create a task with `barn new`, starts an agent in the background that writes its `TASK.md` from what you typed: a header with the day it was made, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
+`barn new` starts an agent in the background that writes the task's `TASK.md` from what you typed: a header with the day it was made, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
 
-`barn new` returns before the agent is done, so `--start` can't start the task yet. Once `TASK.md` is written, check it, then start the task:
+`barn new` returns before the agent is done, so `--start` can't start the task yet. Check `TASK.md` once it's written, then start the task:
 
 ```sh
 barn new fix-login "fix the login redirect loop"
@@ -93,19 +93,19 @@ repo: ~/src/my-app
 
 The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the commit the repo has checked out, or uses the branch if it exists. Starting the task again reuses its worktree. `barn start --folder` skips the worktree for that start.
 
-When you delete the task with `barn rm`, the recipe removes its worktree. Git refuses one with uncommitted changes, and the branch stays, so no work is lost.
+Deleting the task with `barn rm` removes its worktree too. Git refuses one with uncommitted changes, and the branch stays, so no work is lost.
 
 **Needs**
 
 - `git`
-- For Claude Code, trust in the worktrees folder, once per account. Run `claude` there with that account's config folder and accept its prompt:
+- Claude Code's trust in the worktrees folder, once per account. Run `claude` there with that account's config folder and accept its prompt:
 
   ```sh
   mkdir -p ~/worktrees && cd ~/worktrees
   CLAUDE_CONFIG_DIR=~/.claude claude
   ```
 
-- An agent that may read and write the task's folder, which is outside the worktree. If yours asks for permission, allow the folder in its settings.
+- An agent that may read and write the task's folder, which is outside the worktree. Allow the folder in its settings if yours asks for permission.
 
 **Inputs**
 
@@ -123,7 +123,7 @@ dir = "~/src/worktrees"
 
 ### `tmux-window`
 
-Opens each session in a new tmux window named after the task, instead of in your current terminal. From inside tmux, the window opens in your tmux session. From outside, it opens in the one you used last. If tmux isn't running, it starts a tmux session named `barn` in the background, and `tmux attach` shows it.
+Opens each session in a new tmux window named after the task, instead of in your current terminal. The window opens in your tmux session when you're inside tmux, and in the one you used last when you're not. It starts a tmux session named `barn` in the background when tmux isn't running. `tmux attach` shows it.
 
 **Needs** `tmux`.
 
@@ -135,7 +135,7 @@ recipes = ["barn-cookbook/tmux-window"]
 
 ### `auto-switch`
 
-When an account reaches its usage limit, moves all its tasks in progress to the account you name. Each task goes on in a new session, in the same folder.
+Moves every task in progress off an account at its usage limit and onto the account you name. Each task goes on in a new session in the same folder.
 
 List it in `recipes`: a limit is on an account, not on one task, so picking it with `--recipe` or dropping it with `--no-recipe` has no effect on the switch.
 
@@ -160,7 +160,7 @@ to = "claude-code:personal"
 
 ### `finish-summary`
 
-When a task finishes, starts an agent in the background that reads the task's folder and writes a summary of at most 15 lines to `SUMMARY.md` there. The instructions are in [`recipes/finish-summary/prompt.md`](recipes/finish-summary/prompt.md). Each summary is a new session, so it uses some of that account's quota.
+Has an agent summarize each task when it finishes: it reads the task's folder and writes at most 15 lines to `SUMMARY.md` there. The instructions are in [`recipes/finish-summary/prompt.md`](recipes/finish-summary/prompt.md). Each summary is a new session, so it uses some of that account's quota.
 
 **Needs**
 
@@ -182,7 +182,7 @@ account = "claude-code:personal"
 
 ### `fork-summary`
 
-When a Claude Code task finishes, forks its session in the background and has the copy write a summary of at most 15 lines to `SUMMARY.md` in the task's folder. Unlike [`finish-summary`](#finish-summary), the copy knows everything the session did, and the session itself stays as it is. The instructions are in [`recipes/fork-summary/prompt.md`](recipes/fork-summary/prompt.md). It leaves tasks on other harnesses alone.
+Forks a Claude Code task's session in the background when the task finishes. The copy writes a summary of at most 15 lines to `SUMMARY.md` in the task's folder, and the session itself stays as it is. The copy knows everything the session did, which a [`finish-summary`](#finish-summary) agent doesn't. The instructions are in [`recipes/fork-summary/prompt.md`](recipes/fork-summary/prompt.md). It leaves tasks on other harnesses alone.
 
 It's also an example of forking a session from a shell handler. [`fork.sh`](recipes/fork-summary/fork.sh) reads the session's conversation id and account folder from `barn show --json`, then runs `claude --bg --resume <id> --fork-session` in the session's folder.
 
@@ -197,7 +197,7 @@ recipes = ["barn-cookbook/fork-summary"]
 
 ### `quick`
 
-A fast track for a fix too small for your usual setup. For the task you pick it for, it puts three steps back to Barn's own:
+A fast track for a fix too small for your usual setup. It puts three steps back to Barn's own for the task you pick it for:
 
 - `write_task`: Barn writes `TASK.md` from what you typed, so `--start` can start the task at once, even with `write-task` listed.
 - `start_message`: the session gets Barn's default message.
