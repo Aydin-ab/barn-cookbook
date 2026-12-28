@@ -1,6 +1,6 @@
 # barn-cookbook
 
-Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for coding agents. A [recipe](https://aydin-ab.github.io/barn/recipes/) changes one part of how Barn runs your tasks, such as the folder a session starts in. Use the ones you like, together or alone.
+Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for coding agents. A [recipe](https://aydin-ab.github.io/barn/recipes/) changes one part of how Barn runs your tasks, such as the folder a session starts in.
 
 | Recipe                              | What it does                                                                             |
 | ----------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -38,7 +38,7 @@ Try it on one task:
 barn start fix-login --recipe barn-cookbook/worktree
 ```
 
-List the recipes for every task in one `recipes` line near the top of `~/.config/barn/config.toml`, before any `[table]`:
+List the recipes for every task in one `recipes` line in `~/.config/barn/config.toml`, before any `[table]`:
 
 ```toml
 recipes = ["barn-cookbook/worktree", "barn-cookbook/tmux-window"]
@@ -52,7 +52,7 @@ Each recipe checks what it needs before Barn launches a session for a task. Barn
 
 ### `write-task`
 
-`barn new` starts an agent in the background that writes the task's `TASK.md` from what you typed: a header with the day it was made, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
+`barn new` starts a background agent that writes `TASK.md` from what you typed: a header with today's date, then what to do and a checklist of what makes it done. The instructions are in [`recipes/write-task/prompt.md`](recipes/write-task/prompt.md). Each new task is a new session, so it uses some of that account's quota.
 
 `barn new` returns before the agent is done, so `--start` can't start the task yet. Check `TASK.md` once it's written, then start the task:
 
@@ -91,7 +91,9 @@ repo: ~/src/my-app
 ---
 ```
 
-The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the commit the repo has checked out, or uses the branch if it exists. Starting the task again reuses its worktree. `barn start --folder` skips the worktree for that start.
+The worktree is `<dir>/<task>`, on a branch named after the task. Git creates the branch from the repo's checked-out commit, or uses it if it exists.
+
+Starting the task again reuses its worktree. `barn start --folder` skips it for that start.
 
 `barn remove` deletes the task's worktree too. Git refuses one with uncommitted changes, and the branch stays, so no work is lost.
 
@@ -137,7 +139,7 @@ recipes = ["barn-cookbook/tmux-window"]
 
 Moves every task in progress off an account at its usage limit and onto the account you name. Each task goes on in a new session in the same folder.
 
-List it in `recipes`: a limit is on an account, not on one task, so picking it with `--recipe` or dropping it with `--no-recipe` has no effect on the switch.
+List it in `recipes`. A limit is on an account, not one task, so `--recipe` and `--no-recipe` don't affect the switch.
 
 **Needs**
 
@@ -222,7 +224,7 @@ New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://
 - Give each recipe one folder in `recipes/`, with its `recipe.toml` and scripts.
 - Add its entry to this README: what it does, what it needs, its inputs and the config lines to use it.
 - Give an input a default only when it's right for everyone. Leave accounts and personal paths without one, and set each required input in the scratch config in `scripts/check.sh`.
-- List every dependency in the README, and check it in the `check_launch` step, with a clear message on stderr when it's missing. Barn runs that step before every launch.
+- List every dependency in the README, and check it in the `check_launch` step, with a clear message on stderr when it's missing.
 - Keep prompts in files, not in `recipe.toml`.
 - Refer to your scripts as `"$BARN_RECIPE/setup.sh"`, never by a full path, and make them executable.
 - Run `make check` before you open a pull request. It needs Barn on your `PATH`, or `BARN=/path/to/barn make check`. It checks every recipe in a scratch folder, and never touches your own Barn setup or runs a harness.

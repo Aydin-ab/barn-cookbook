@@ -1,4 +1,4 @@
-description = "When a task finishes, have a copy of its Claude Code session write a summary"
+description = "Have a copy of a finished task's Claude Code session write a summary"
 
 [steps]
 check_launch = { shell = '"$BARN_RECIPE/check.sh"' }

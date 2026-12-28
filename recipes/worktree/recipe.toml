@@ -1,4 +1,4 @@
-description = "Start each task with a repo in its own git worktree of it"
+description = "Start each task with a repo in its own git worktree"
 match = { repo = "*" }
 
 [inputs]
