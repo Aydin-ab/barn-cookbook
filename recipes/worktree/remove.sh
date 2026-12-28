@@ -1,5 +1,5 @@
 #!/bin/sh
-# The task.removed event: removes the task's worktree, <dir>/<task>, once barn rm has deleted the task.
+# The task.removed event: removes the task's worktree, <dir>/<task>, once barn remove has deleted the task.
 # Git refuses a worktree with changes, so nothing uncommitted is lost, and the task's branch stays.
 set -eu
 
