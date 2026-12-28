@@ -14,7 +14,7 @@ recipes/
     check.sh       # any scripts it runs
 ```
 
-- Describe it in `recipe.toml` in 50 characters or fewer, such as `Open each session in a new tmux window`. That's the text on its card in the catalog.
+- Describe it in one short line in `recipe.toml`, such as `Open each session in a new tmux window`. It's the text on its card in the catalog, which shows two lines at most.
 - Give an input a default only when it's right for everyone. Leave accounts and personal paths without one, and set each required input in the scratch config in `scripts/check.sh`.
 - Check every dependency in the `check_launch` step, with a clear message on stderr when one is missing.
 - Keep prompts in files, not in `recipe.toml`.
