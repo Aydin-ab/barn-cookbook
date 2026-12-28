@@ -1,4 +1,4 @@
-description = "Summarize a Claude Code task from its own session"
+description = "Forks a Claude Code session to summarize its finished task"
 
 [steps]
 check_launch = { shell = '"$BARN_RECIPE/check.sh"' }

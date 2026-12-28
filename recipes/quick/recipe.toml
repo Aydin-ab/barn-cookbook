@@ -1,4 +1,4 @@
-description = "Start a small fix at once, in this terminal"
+description = "Starts a small fix right away, with Barn's defaults"
 
 [steps]
 write_task = false
