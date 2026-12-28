@@ -1,5 +1,5 @@
 description = "Open each session in a new tmux window"
 
 [steps]
-launch = { shell = '"$BARN_RECIPE/check.sh"' }
-open = { shell = '"$BARN_RECIPE/open.sh"' }
+check_launch = { shell = '"$BARN_RECIPE/check.sh"' }
+open_session = { shell = '"$BARN_RECIPE/open.sh"' }

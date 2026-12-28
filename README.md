@@ -2,15 +2,15 @@
 
 Starter recipes for [Barn](https://github.com/Aydin-ab/barn), a task manager for coding agents. A [recipe](https://aydin-ab.github.io/barn/recipes/) changes one part of how Barn runs your tasks, such as the folder a session starts in. Use the ones you like, together or alone.
 
-| Recipe | What it does |
-|---|---|
-| [`write-task`](#write-task) | Has an agent write each new task's `TASK.md` from what you type |
-| [`worktree`](#worktree) | Starts each task with a repo in its own git worktree |
-| [`tmux-window`](#tmux-window) | Opens each session in a new tmux window |
-| [`auto-switch`](#auto-switch) | Moves tasks to another account at a usage limit |
-| [`finish-summary`](#finish-summary) | Has an agent write a short summary when a task finishes |
-| [`fork-summary`](#fork-summary) | Has a copy of a finished task's Claude Code session write its summary |
-| [`quick`](#quick) | Uses Barn's own intake, prompt and open for one task, for a small fix |
+| Recipe                              | What it does                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`write-task`](#write-task)         | Has an agent write each new task's `TASK.md` from what you type                          |
+| [`worktree`](#worktree)             | Starts each task with a repo in its own git worktree                                     |
+| [`tmux-window`](#tmux-window)       | Opens each session in a new tmux window                                                  |
+| [`auto-switch`](#auto-switch)       | Moves tasks to another account at a usage limit                                          |
+| [`finish-summary`](#finish-summary) | Has an agent write a short summary when a task finishes                                  |
+| [`fork-summary`](#fork-summary)     | Has a copy of a finished task's Claude Code session write its summary                    |
+| [`quick`](#quick)                   | Uses Barn's own write_task, start_message and open_session for one task, for a small fix |
 
 ## Install
 
@@ -69,8 +69,8 @@ barn start fix-login
 
 **Inputs**
 
-| Input | Default | What it is |
-|---|---|---|
+| Input     | Default               | What it is                                          |
+| --------- | --------------------- | --------------------------------------------------- |
 | `account` | None: you must set it | The account the agent runs on, as `harness:account` |
 
 ```toml
@@ -109,8 +109,8 @@ When you delete the task with `barn rm`, the recipe removes its worktree. Git re
 
 **Inputs**
 
-| Input | Default | What it is |
-|---|---|---|
+| Input | Default       | What it is                                                             |
+| ----- | ------------- | ---------------------------------------------------------------------- |
 | `dir` | `~/worktrees` | The folder the worktrees go in: a full path, or one starting with `~/` |
 
 ```toml
@@ -147,9 +147,9 @@ List it in `recipes`: a limit is on an account, not on one task, so picking it w
 
 **Inputs**
 
-| Input | Default | What it is |
-|---|---|---|
-| `to` | None: you must set it | The account to move tasks to, as `harness:account` |
+| Input | Default               | What it is                                         |
+| ----- | --------------------- | -------------------------------------------------- |
+| `to`  | None: you must set it | The account to move tasks to, as `harness:account` |
 
 ```toml
 recipes = ["barn-cookbook/auto-switch"]
@@ -169,8 +169,8 @@ When a task finishes, starts an agent in the background that reads the task's fo
 
 **Inputs**
 
-| Input | Default | What it is |
-|---|---|---|
+| Input     | Default               | What it is                                            |
+| --------- | --------------------- | ----------------------------------------------------- |
 | `account` | None: you must set it | The account the summary runs on, as `harness:account` |
 
 ```toml
@@ -199,11 +199,11 @@ recipes = ["barn-cookbook/fork-summary"]
 
 A fast track for a fix too small for your usual setup. For the task you pick it for, it puts three steps back to Barn's own:
 
-- `intake`: Barn writes `TASK.md` from what you typed, so `--start` can start the task at once, even with `write-task` listed.
-- `prompt`: the session gets Barn's default prompt.
-- `open`: the session opens in your terminal, even with `tmux-window` listed.
+- `write_task`: Barn writes `TASK.md` from what you typed, so `--start` can start the task at once, even with `write-task` listed.
+- `start_message`: the session gets Barn's default message.
+- `open_session`: the session opens in your terminal, even with `tmux-window` listed.
 
-Every other step still runs, such as `worktree`'s setup and each recipe's `launch` check.
+Every other step still runs, such as `worktree`'s `setup_folder` and each recipe's `check_launch`.
 
 Pick it for one task, and leave it out of `recipes`, where it would apply to every task:
 
@@ -222,7 +222,7 @@ New recipes and fixes are welcome. Barn's guide to [writing a cookbook](https://
 - Give each recipe one folder in `recipes/`, with its `recipe.toml` and scripts.
 - Add its entry to this README: what it does, what it needs, its inputs and the config lines to use it.
 - Give an input a default only when it's right for everyone. Leave accounts and personal paths without one, and set each required input in the scratch config in `scripts/check.sh`.
-- List every dependency in the README, and check it in the `launch` step, with a clear message on stderr when it's missing. Barn runs that step before every launch.
+- List every dependency in the README, and check it in the `check_launch` step, with a clear message on stderr when it's missing. Barn runs that step before every launch.
 - Keep prompts in files, not in `recipe.toml`.
 - Refer to your scripts as `"$BARN_RECIPE/setup.sh"`, never by a full path, and make them executable.
 - Run `make check` before you open a pull request. It needs Barn on your `PATH`, or `BARN=/path/to/barn make check`. It checks every recipe in a scratch folder, and never touches your own Barn setup or runs a harness.

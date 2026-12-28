@@ -5,8 +5,8 @@ match = { repo = "*" }
 dir = { description = "the folder the worktrees go in", default = "~/worktrees" }
 
 [steps]
-launch = { shell = '"$BARN_RECIPE/check.sh"' }
-setup = { shell = '"$BARN_RECIPE/setup.sh"' }
+check_launch = { shell = '"$BARN_RECIPE/check.sh"' }
+setup_folder = { shell = '"$BARN_RECIPE/setup.sh"' }
 
 [events]
 "task.removed" = { shell = '"$BARN_RECIPE/remove.sh"' }
