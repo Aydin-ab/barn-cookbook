@@ -4,5 +4,6 @@ description = "Have an agent write each new task's TASK.md from what you type"
 account = { description = "the account the agent runs on, as harness:account" }
 
 [steps.write_task]
-agent = { file = "prompt.md" }
+file = "prompt.md"
+session = "new"
 account = "$BARN_INPUT_ACCOUNT"

@@ -7,5 +7,6 @@ account = { description = "the account the summary's prompt runs on, as harness:
 check_launch = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_ACCOUNT"' }
 
 [events."task.finished"]
-agent = { file = "prompt.md" }
+file = "prompt.md"
+session = "new"
 account = "$BARN_INPUT_ACCOUNT"
