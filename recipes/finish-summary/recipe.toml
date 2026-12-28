@@ -1,4 +1,4 @@
-description = "Write a short summary into the task's folder when it finishes"
+description = "Summarize each task when it finishes"
 
 [inputs]
 account = { description = "the account the summary runs on, as harness:account" }

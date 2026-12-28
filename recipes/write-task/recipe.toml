@@ -1,4 +1,4 @@
-description = "Have an agent write each new task's TASK.md from what you type"
+description = "Have an agent write each new task's TASK.md"
 
 [inputs]
 account = { description = "the account the agent runs on, as harness:account" }

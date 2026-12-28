@@ -1,4 +1,4 @@
-description = "Fast track: Barn's own write_task, start_message and open_session"
+description = "Start a small fix at once, in this terminal"
 
 [steps]
 write_task = false
