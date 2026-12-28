@@ -3,6 +3,6 @@ description = "Have an agent write each new task's TASK.md from what you type"
 [inputs]
 account = { description = "the account the agent runs on, as harness:account" }
 
-[steps.intake]
+[steps.write_task]
 agent = { file = "prompt.md" }
 account = "$BARN_INPUT_ACCOUNT"

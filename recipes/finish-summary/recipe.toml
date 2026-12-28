@@ -4,7 +4,7 @@ description = "Write a short summary into the task's folder when it finishes"
 account = { description = "the account the summary's prompt runs on, as harness:account" }
 
 [steps]
-launch = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_ACCOUNT"' }
+check_launch = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_ACCOUNT"' }
 
 [events."task.finished"]
 agent = { file = "prompt.md" }

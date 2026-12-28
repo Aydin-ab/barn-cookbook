@@ -1,7 +1,7 @@
 description = "When a task finishes, have a copy of its Claude Code session write a summary"
 
 [steps]
-launch = { shell = '"$BARN_RECIPE/check.sh"' }
+check_launch = { shell = '"$BARN_RECIPE/check.sh"' }
 
 [events]
 "task.finished" = { shell = '"$BARN_RECIPE/fork.sh" "$BARN_RECIPE/prompt.md"' }
