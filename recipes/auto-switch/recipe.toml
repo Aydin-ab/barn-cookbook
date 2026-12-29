@@ -1,8 +1,8 @@
 description = "Switches tasks to another account at a usage limit"
 
 [inputs]
-to = { description = "the account to switch tasks to at a usage limit, as harness:account" }
+account = { description = "the account to switch tasks to at a usage limit, as harness:account" }
 
 [steps]
-check_launch = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_TO"' }
-on_limit = { switch_to = "$BARN_INPUT_TO" }
+check_launch = { shell = '"$BARN_RECIPE/check.sh" "$BARN_INPUT_ACCOUNT"' }
+on_limit = { switch_to = "$BARN_INPUT_ACCOUNT" }

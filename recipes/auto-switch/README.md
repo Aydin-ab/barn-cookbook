@@ -16,5 +16,5 @@ A limit is on an account, not one task, so `--recipe` and `--no-recipe` don't af
 recipes = ["barn-cookbook/auto-switch"]
 
 [recipe."barn-cookbook/auto-switch"]
-to = "claude-code:personal"
+account = "claude-code:personal"
 ```
