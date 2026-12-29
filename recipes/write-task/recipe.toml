@@ -1,9 +1,0 @@
-description = "Has an agent turn your notes into a full TASK.md"
-
-[inputs]
-account = { description = "the account the agent runs on, as harness:account" }
-
-[steps.write_task]
-file = "prompt.md"
-session = "new"
-account = "$BARN_INPUT_ACCOUNT"

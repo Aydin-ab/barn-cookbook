@@ -1,6 +1,5 @@
 description = "Starts a small fix right away, with Barn's defaults"
 
 [steps]
-write_task = false
 start_message = false
 open_session = false
