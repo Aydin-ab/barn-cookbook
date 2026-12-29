@@ -10,9 +10,9 @@ refuse() {
 
 command -v git >/dev/null 2>&1 || refuse "git isn't installed"
 
-case $BARN_INPUT_DIR in
+case $BARN_INPUT_WORKTREES_DIR in
 /*) ;;
-*) refuse "the input dir must be a full path or start with ~/, not \"$BARN_INPUT_DIR\"" ;;
+*) refuse "worktrees_dir must be a full path or start with ~/, not \"$BARN_INPUT_WORKTREES_DIR\"" ;;
 esac
 
 repo=$("$BARN_RECIPE/repo.sh")

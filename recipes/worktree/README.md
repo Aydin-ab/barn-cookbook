@@ -33,5 +33,5 @@ recipes = ["barn-cookbook/worktree"]
 
 # Only to change the default:
 [recipe."barn-cookbook/worktree"]
-dir = "~/src/worktrees"
+worktrees_dir = "~/src/worktrees"
 ```

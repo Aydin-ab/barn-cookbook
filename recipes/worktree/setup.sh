@@ -1,5 +1,5 @@
 #!/bin/sh
-# The setup step: prints the task's worktree, <dir>/<task>, and makes it first when it isn't there yet.
+# The setup step: prints the task's worktree, <worktrees_dir>/<task>, and makes it first when it isn't there yet.
 # Only the folder goes to stdout: Barn starts the session in it.
 set -eu
 
@@ -13,7 +13,7 @@ common_dir() {
 }
 
 repo=$("$BARN_RECIPE/repo.sh")
-worktree=${BARN_INPUT_DIR%/}/$BARN_TASK
+worktree=${BARN_INPUT_WORKTREES_DIR%/}/$BARN_TASK
 
 if [ -e "$worktree" ]; then
 	# Reuse it only when it's the top of a worktree of this same repo.
@@ -22,7 +22,7 @@ if [ -e "$worktree" ]; then
 		printf '%s\n' "$worktree"
 		exit 0
 	fi
-	fail "$worktree exists and isn't a worktree of $repo: move it away, or set another dir"
+	fail "$worktree exists and isn't a worktree of $repo: move it away, or set another worktrees_dir"
 fi
 
 # A worktree whose folder was deleted by hand is still registered in the repo, and git would refuse the path.

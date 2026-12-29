@@ -2,7 +2,7 @@ description = "Gives each task its own git worktree, so tasks don't collide"
 match = { repo = "*" }
 
 [inputs]
-dir = { description = "the folder the worktrees go in", default = "~/worktrees" }
+worktrees_dir = { description = "the folder the worktrees go in", default = "~/worktrees" }
 
 [steps]
 check_launch = { shell = '"$BARN_RECIPE/check.sh"' }
