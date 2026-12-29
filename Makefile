@@ -3,7 +3,8 @@ ZENSICAL ?= uvx zensical
 
 .PHONY: check catalog serve
 
-# Checks every recipe with Barn in a scratch home, and every recipe's README. BARN=/path/to/barn picks another Barn.
+# Checks every recipe and view with Barn, failing on a warning too, and every recipe's README. BARN=/path/to/barn picks
+# another Barn.
 check:
 	@scripts/check.sh
 	@$(PYTHON) scripts/catalog.py

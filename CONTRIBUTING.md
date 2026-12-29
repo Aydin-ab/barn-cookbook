@@ -4,19 +4,22 @@ New recipes and fixes are welcome. Barn's guides cover [writing a recipe](https:
 
 ## Add a recipe
 
-Give the recipe a folder in `recipes/`, named in lowercase letters, digits and hyphens:
+Start the recipe's folder in `recipes/` with Barn:
+
+```sh
+barn recipe new my-recipe --dir recipes
+```
 
 ```text
 recipes/
   my-recipe/
     README.md      # its page in the catalog
     recipe.toml    # its description, inputs, steps and events
-    check.sh       # any scripts it runs
+    check.sh       # what it checks before each launch
 ```
 
 - Follow Barn's rules for [reusable recipes](https://aydin-ab.github.io/barn/cookbooks/#write-reusable-recipes).
 - Say what the recipe does in one short line, as the `description` in `recipe.toml`, such as `Opens each session in a new tmux window, named after its task`. That line is its card in the catalog, which shows two lines at most.
-- Set each required input in the scratch config in `scripts/check.sh`, so `make check` can run the recipe.
 
 ## Write its README
 
@@ -30,7 +33,7 @@ Follow Barn's layout for [a recipe's README](https://aydin-ab.github.io/barn/coo
 make check
 ```
 
-It runs [Barn's checks](https://aydin-ab.github.io/barn/recipes/#validate-a-recipe) on every recipe in a scratch folder, and checks the layout of every README. It never touches your own Barn setup or runs a harness. Requires Python 3.11 or later, and Barn on your `PATH` or set as `BARN=/path/to/barn`.
+It runs [Barn's cookbook check](https://aydin-ab.github.io/barn/recipes/#validate-a-recipe) and checks the layout of every README. Neither changes your Barn setup nor runs a harness. Requires Python 3.11 or later, and Barn on your `PATH` or set as `BARN=/path/to/barn`.
 
 `make serve` previews the catalog at `http://127.0.0.1:8001/barn-cookbook/`. Requires [uv](https://docs.astral.sh/uv/).
 
