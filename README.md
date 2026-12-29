@@ -6,7 +6,11 @@ These recipes come from the [Barn](https://github.com/Aydin-ab/barn) community a
 barn cookbook add https://github.com/Aydin-ab/barn-cookbook
 ```
 
-Every recipe has a page in [the catalog](https://aydin-ab.github.io/barn-cookbook/). Recipes run commands as you, so read what one runs before you use it. `barn recipe show barn-cookbook/worktree` prints what that recipe runs.
+Every recipe has a page in [the catalog](https://aydin-ab.github.io/barn-cookbook/). Recipes run commands as you, so check what a recipe runs before you use it:
+
+```sh
+barn recipe show barn-cookbook/worktree
+```
 
 ## Contributing
 
