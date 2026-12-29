@@ -7,7 +7,7 @@ hide:
 
 # Community cookbook
 
-Ready-made recipes from the [Barn](https://aydin-ab.github.io/barn/) community, so Barn works the way you do. Install the cookbook to use them:
+These recipes come from the [Barn](https://aydin-ab.github.io/barn/) community and help Barn work the way you do. Install the cookbook to use them:
 
 ```sh
 barn cookbook add https://github.com/Aydin-ab/barn-cookbook
