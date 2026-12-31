@@ -1,12 +1,14 @@
 # barn-cookbook
 
-These recipes come from the [Barn](https://github.com/Aydin-ab/barn) community and help Barn work the way you do. Install the cookbook to use them:
+These recipes teach [Barn](https://github.com/Aydin-ab/barn) new habits: a git worktree for each task, a tmux window for each session, a switch to another account at a usage limit, and more.
+
+Add the cookbook to Barn:
 
 ```sh
 barn cookbook add https://github.com/Aydin-ab/barn-cookbook
 ```
 
-Every recipe has a page in [the catalog](https://aydin-ab.github.io/barn-cookbook/). Recipes run commands as you, so check what a recipe runs before you use it:
+[The catalog](https://aydin-ab.github.io/barn-cookbook/) has a page for every recipe. Recipes run commands as you, so check what one runs before you use it:
 
 ```sh
 barn recipe show barn-cookbook/worktree
