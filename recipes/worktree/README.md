@@ -15,13 +15,7 @@ The worktree goes in `~/worktrees/<task>`, on a branch named after the task. Git
 ## Requirements
 
 - `git`
-- Claude Code's trust in the worktrees folder, once per account. Run `claude` there with that account's config folder and accept its prompt:
-
-  ```sh
-  mkdir -p ~/worktrees && cd ~/worktrees
-  CLAUDE_CONFIG_DIR=~/.claude claude
-  ```
-
+- Barn 0.2.1 or later, which trusts each worktree's repository in Claude Code before a session starts there
 - Permission for the agent to read and write the task's folder, which sits outside the worktree. Allow that folder in the harness's settings if it asks.
 
 ## Usage
